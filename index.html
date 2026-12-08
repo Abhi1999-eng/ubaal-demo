@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubaal · Chai, the slow way (a concept by Scaleqode)</title>
+<meta name="description" content="A concept site by Scaleqode. Scroll and a pot of chai gets made: water, ginger, leaves, the boil, milk, kulhad. Drawn live in JavaScript, no video.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14100d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='26' fill='%23a5482c'/><circle cx='32' cy='32' r='17' fill='%23c08552'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#">Ubaal<span>.</span></a>
+  <nav>
+    <a href="#story">The pot</a>
+    <a href="#tea">The tea</a>
+    <a href="#order">Order</a>
+  </nav>
+  <a class="concept" href="https://scaleqode.com/?ref=ubaal" target="_blank" rel="noopener">Concept by Scaleqode</a>
+</header>
+
+<main>
+  <section id="story" class="story" aria-label="How the chai is made, step by step">
+    <div class="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+
+      <div class="chapters">
+        <article class="chapter hero" data-at="0.04">
+          <p class="kicker">Ubaal · Assam CTC</p>
+          <h1>Chai isn't made.<br><em>It's waited for.</em></h1>
+          <p>Scroll, and we'll make a pot together. It takes about six minutes in a real kitchen.</p>
+          <span class="hint">Scroll <i></i></span>
+        </article>
+        <article class="chapter" data-at="0.19">
+          <p class="step">01 · Paani</p>
+          <h2>Water, on a full flame</h2>
+          <p>Half as much again as you need. A third of it will boil away, and that's the point: it's what turns tea into chai.</p>
+        </article>
+        <article class="chapter" data-at="0.33">
+          <p class="step">02 · Adrak</p>
+          <h2>Ginger, crushed, not cut</h2>
+          <p>Cut ginger keeps its juice. Crushed ginger gives it up to the water before anything else goes in.</p>
+        </article>
+        <article class="chapter" data-at="0.47">
+          <p class="step">03 · Patti</p>
+          <h2>Leaves, into rolling water</h2>
+          <p>Small hard CTC granules, made to colour the water fast. Watch them bleed.</p>
+        </article>
+        <article class="chapter" data-at="0.61">
+          <p class="step">04 · Ubaal</p>
+          <h2>Let it rise. Three times.</h2>
+          <p>Every time it climbs to the rim, drop the flame and let it fall back. Walk away now and you're cleaning the stove.</p>
+        </article>
+        <article class="chapter" data-at="0.75">
+          <p class="step">05 · Doodh</p>
+          <h2>Milk, last</h2>
+          <p>Poured in once the tea is strong enough to stand up to it. The colour you want is somewhere between brick and caramel.</p>
+        </article>
+        <article class="chapter" data-at="0.9">
+          <p class="step">06 · Kulhad</p>
+          <h2>Through the strainer, into clay</h2>
+          <p>The clay drinks a little of it and gives back a smell of rain on earth. That's the only reason anyone pays more for a kulhad.</p>
+        </article>
+      </div>
+
+      <ol class="rail" aria-hidden="true">
+        <li>Paani</li><li>Adrak</li><li>Patti</li><li>Ubaal</li><li>Doodh</li><li>Kulhad</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tea" class="paper tea">
+    <svg class="hills" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150 C 160 70, 300 70, 470 140 S 790 210, 960 120 S 1140 70, 1200 90" />
+      <path d="M0 190 C 180 130, 360 140, 520 185 S 820 235, 1000 170 S 1150 140, 1200 150" />
+      <path class="bushes" d="M0 230 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0" />
+      <g class="tree"><path d="M930 120 v -46 M930 92 c -16 -6 -26 -20 -22 -34 c 10 6 18 16 22 34 c 4 -18 12 -28 22 -34 c 4 14 -6 28 -22 34" /></g>
+      <g class="tree"><path d="M180 112 v -36 M180 88 c -12 -5 -20 -16 -17 -27 c 8 5 14 13 17 27 c 3 -14 9 -22 17 -27 c 3 11 -5 22 -17 27" /></g>
+    </svg>
+    <div class="wrap two">
+      <div>
+        <p class="kicker dark">The tea</p>
+        <h2>One garden, one grade, nothing added</h2>
+        <p>Ubaal is a single Assam CTC, picked in the second flush when the leaf is strongest. No masala in the pack: you add your own ginger, and you know how much.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Grade</b><span>BOP CTC, granular</span></li>
+        <li><b>Flush</b><span>Second, May–June</span></li>
+        <li><b>Brew</b><span>1 tsp a cup, boil 3–4 min</span></li>
+        <li><b>Best with</b><span>Full-cream milk, crushed ginger</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="order" class="paper order">
+    <div class="wrap two">
+      <div class="pack" aria-hidden="true">
+        <div class="pouch">
+          <span class="pouch-top"></span>
+          <span class="pouch-brand">Ubaal<i>.</i></span>
+          <span class="pouch-line">Assam CTC · second flush</span>
+          <svg viewBox="0 0 120 80" class="pouch-art"><circle cx="60" cy="44" r="28" /><circle cx="60" cy="44" r="18" /><path d="M50 14 c -6 -8 6 -10 0 -18 M62 14 c -6 -8 6 -10 0 -18 M74 14 c -6 -8 6 -10 0 -18" /></svg>
+          <span class="pouch-weight">250 g</span>
+        </div>
+      </div>
+      <div>
+        <p class="kicker dark">Order</p>
+        <h2>250 g makes about a hundred cups</h2>
+        <p class="price">₹180 <small>incl. GST · ships in 2 days</small></p>
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" data-q="-1" aria-label="One less">−</button>
+          <output id="q">1</output>
+          <button type="button" data-q="1" aria-label="One more">+</button>
+        </div>
+        <button class="buy" type="button" id="buy">Add to cart</button>
+        <p class="honest">If you drink one cup a week, don't buy this. CTC goes flat in about three months once the pack is open, and a small box from the shop downstairs will taste better.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="built">
+    <div class="wrap">
+      <p class="kicker">About this page</p>
+      <h2>A concept site, not a shop</h2>
+      <p>Ubaal is a made-up brand. <a href="https://scaleqode.com/?ref=ubaal" target="_blank" rel="noopener">Scaleqode</a> built this page to show what a product site can do when the page itself tells the story.</p>
+      <ul class="how">
+        <li><b>No video.</b> The pot, the flame, the leaves and the steam are drawn live on a canvas as you scroll, sixty times a second.</li>
+        <li><b>No framework, no animation library.</b> Plain HTML, CSS and JavaScript: about 42 KB for the whole page before fonts, 13 KB once compressed.</li>
+        <li><b>Works on a phone.</b> It runs on the phone's own graphics, and with reduced motion switched on, the steam and the flame hold still.</li>
+      </ul>
+      <a class="cta" href="https://scaleqode.com/contact?ref=ubaal" target="_blank" rel="noopener">Want one for your product? Talk to Scaleqode</a>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
