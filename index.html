@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ubaal · Chai, the slow way (a concept by Scaleqode)</title>
-<meta name="description" content="A concept site by Scaleqode. Scroll and a pot of chai gets made: water, ginger, leaves, the boil, milk, kulhad. Drawn live in JavaScript, no video.">
+<title>Ubaal · Shaam ki chai (a concept by Scaleqode)</title>
+<meta name="description" content="A concept site by Scaleqode. Chai is on the boil at a roadside tapri, and as you scroll a tray of kulhads makes its way to everyone sitting there. Drawn in code, no video.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14100d">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='26' fill='%23a5482c'/><circle cx='32' cy='32' r='17' fill='%23c08552'/></svg>">
+<meta name="theme-color" content="#2b2a4a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M14 20h36l-5 32H19z' fill='%23b5532f'/><ellipse cx='32' cy='20' rx='18' ry='5' fill='%23a66a3c'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
 <header class="top">
   <a class="logo" href="#">Ubaal<span>.</span></a>
   <nav>
-    <a href="#story">The pot</a>
+    <a href="#journey">Tapri</a>
     <a href="#tea">The tea</a>
     <a href="#order">Order</a>
   </nav>
@@ -26,53 +26,229 @@
 </header>
 
 <main>
-  <section id="story" class="story" aria-label="How the chai is made, step by step">
-    <div class="stage">
-      <canvas id="scene" aria-hidden="true"></canvas>
+  <!-- the banner: a tapri at dusk, chai on the boil -->
+  <section class="hero" aria-label="A roadside chai stall at dusk">
+    <svg id="tapri" class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="-1000" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1f1f3a" />
+          <stop offset="0.5" stop-color="#3a3560" />
+          <stop offset="0.72" stop-color="#7a5f8c" />
+          <stop offset="0.86" stop-color="#e3907a" />
+          <stop offset="1" stop-color="#f6c896" />
+        </linearGradient>
+        <radialGradient id="sun"><stop offset="0" stop-color="#fff0cf" /><stop offset="0.55" stop-color="#ffd59a" stop-opacity="0.9" /><stop offset="1" stop-color="#ffb27a" stop-opacity="0" /></radialGradient>
+        <radialGradient id="bulbglow"><stop offset="0" stop-color="#ffe3a3" stop-opacity="0.75" /><stop offset="0.4" stop-color="#ffc36b" stop-opacity="0.25" /><stop offset="1" stop-color="#ffb04f" stop-opacity="0" /></radialGradient>
+        <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#7d8386" /><stop offset="0.35" stop-color="#e3e6e6" /><stop offset="1" stop-color="#8b9194" /></linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2b33" /><stop offset="1" stop-color="#241b24" /></linearGradient>
+      </defs>
 
-      <div class="chapters">
-        <article class="chapter hero" data-at="0.04">
-          <p class="kicker">Ubaal · Assam CTC</p>
-          <h1>Chai isn't made.<br><em>It's waited for.</em></h1>
-          <p>Scroll, and we'll make a pot together. It takes about six minutes in a real kitchen.</p>
-          <span class="hint">Scroll <i></i></span>
-        </article>
-        <article class="chapter" data-at="0.19">
-          <p class="step">01 · Paani</p>
-          <h2>Water, on a full flame</h2>
-          <p>Half as much again as you need. A third of it will boil away, and that's the point: it's what turns tea into chai.</p>
-        </article>
-        <article class="chapter" data-at="0.33">
-          <p class="step">02 · Adrak</p>
-          <h2>Ginger, crushed, not cut</h2>
-          <p>Cut ginger keeps its juice. Crushed ginger gives it up to the water before anything else goes in.</p>
-        </article>
-        <article class="chapter" data-at="0.47">
-          <p class="step">03 · Patti</p>
-          <h2>Leaves, into rolling water</h2>
-          <p>Small hard CTC granules, made to colour the water fast. Watch them bleed.</p>
-        </article>
-        <article class="chapter" data-at="0.61">
-          <p class="step">04 · Ubaal</p>
-          <h2>Let it rise. Three times.</h2>
-          <p>Every time it climbs to the rim, drop the flame and let it fall back. Walk away now and you're cleaning the stove.</p>
-        </article>
-        <article class="chapter" data-at="0.75">
-          <p class="step">05 · Doodh</p>
-          <h2>Milk, last</h2>
-          <p>Poured in once the tea is strong enough to stand up to it. The colour you want is somewhere between brick and caramel.</p>
-        </article>
-        <article class="chapter" data-at="0.9">
-          <p class="step">06 · Kulhad</p>
-          <h2>Through the strainer, into clay</h2>
-          <p>The clay drinks a little of it and gives back a smell of rain on earth. That's the only reason anyone pays more for a kulhad.</p>
-        </article>
-      </div>
+      <rect x="-200" y="-1000" width="1840" height="1770" fill="url(#sky)" />
+      <g class="stars">
+        <circle cx="210" cy="-520" r="1.6" /><circle cx="560" cy="-760" r="1.2" /><circle cx="880" cy="-420" r="1.5" /><circle cx="1180" cy="-640" r="1.3" />
+        <circle cx="760" cy="-200" r="1.1" /><circle cx="1010" cy="-860" r="1.4" /><circle cx="330" cy="-180" r="1.1" /><circle cx="1300" cy="-300" r="1.2" />
+        <circle cx="140" cy="120" r="1.3" /><circle cx="520" cy="60" r="1.1" /><circle cx="1290" cy="90" r="1.2" /><circle cx="980" cy="40" r="1" />
+      </g>
+      <circle cx="1230" cy="660" r="190" fill="url(#sun)" />
 
-      <ol class="rail" aria-hidden="true">
-        <li>Paani</li><li>Adrak</li><li>Patti</li><li>Ubaal</li><li>Doodh</li><li>Kulhad</li>
-      </ol>
+      <!-- the electric wire, and three birds who have nowhere to be -->
+      <path d="M-200 250 Q 720 360 1640 210" fill="none" stroke="#2a2645" stroke-width="2" />
+      <g class="sitters" fill="#2a2645">
+        <path d="M402 296 c0 -10 8 -16 14 -14 c4 -6 10 -4 10 1 c-4 2 -6 3 -6 6 c0 8 -8 12 -18 7z" />
+        <path d="M447 301 c0 -10 8 -16 14 -14 c4 -6 10 -4 10 1 c-4 2 -6 3 -6 6 c0 8 -8 12 -18 7z" />
+        <path d="M1104 266 c0 -10 -8 -16 -14 -14 c-4 -6 -10 -4 -10 1 c4 2 6 3 6 6 c0 8 8 12 18 7z" />
+      </g>
+      <g class="flyers" fill="none" stroke="#3a3458" stroke-width="2.2" stroke-linecap="round">
+        <path class="fly1" d="M300 180 q8 -8 16 0 q8 -8 16 0" />
+        <path class="fly2" d="M360 150 q6 -6 12 0 q6 -6 12 0" />
+        <path class="fly3" d="M420 200 q7 -7 14 0 q7 -7 14 0" />
+      </g>
+
+      <!-- the city, far and quiet -->
+      <path d="M-200 760 V640 h70 v-40 h50 v60 h40 v-90 h60 v40 h30 v-70 h70 v110 h50 v-50 h40 v70 h60 v-120 h40 v-30 h30 v150 h80 v-60 h50 v-40 h40 v100 h70 v-80 h40 v-40 h50 v130 h60 v-70 h40 v50 h70 v-110 h50 v80 h60 v-60 h40 v100 h60 v-140 h50 v120 h70 v-70 h50 v90 h110 V760z" fill="#4f4270" opacity="0.55" />
+      <path d="M-200 760 V690 h90 v-30 h60 v50 h70 v-60 h50 v80 h80 v-40 h70 v50 h60 v-70 h50 v60 h90 v-30 h60 v40 h80 v-50 h60 v60 h70 v-40 h90 v50 h70 v-60 h50 v40 h90 v-30 h70 v60 h80 V760z" fill="#3b3152" opacity="0.8" />
+
+      <rect x="-200" y="760" width="1840" height="300" fill="url(#ground)" />
+      <path d="M-200 800 H1640" stroke="#4a3a42" stroke-width="2" stroke-dasharray="40 30" />
+
+      <!-- a neem tree on the left -->
+      <g class="tree" transform="translate(1180 0)">
+        <path d="M150 760 C 152 640, 140 560, 170 470" stroke="#2c2230" stroke-width="26" fill="none" stroke-linecap="round" />
+        <path d="M166 540 C 120 520, 100 500, 90 470" stroke="#2c2230" stroke-width="10" fill="none" stroke-linecap="round" />
+        <g class="leaves" fill="#2e3a37">
+          <circle cx="170" cy="420" r="90" /><circle cx="90" cy="460" r="66" /><circle cx="250" cy="450" r="70" /><circle cx="130" cy="360" r="60" /><circle cx="220" cy="360" r="58" />
+        </g>
+        <g fill="#384744"><circle cx="200" cy="390" r="40" /><circle cx="110" cy="430" r="34" /></g>
+      </g>
+
+      <!-- the bench out front, with two cups someone just finished -->
+      <g class="bench">
+        <rect x="380" y="726" width="280" height="16" rx="4" fill="#6b4229" />
+        <rect x="396" y="742" width="12" height="20" fill="#4a2c1b" /><rect x="632" y="742" width="12" height="20" fill="#4a2c1b" />
+        <g transform="translate(476 712)"><path d="M-9 -12 H9 L6 12 H-6Z" fill="#b5532f" /><ellipse cx="0" cy="-12" rx="9" ry="3" fill="#7a321d" /></g>
+        <g transform="translate(520 712)"><path d="M-9 -12 H9 L6 12 H-6Z" fill="#a64a2a" /><ellipse cx="0" cy="-12" rx="9" ry="3" fill="#7a321d" /></g>
+      </g>
+
+      <!-- a dog, asleep, breathing -->
+      <g class="dog" transform="translate(300 780)">
+        <path class="dog-tail" d="M40 4 q22 -4 18 -18" stroke="#9a6e48" stroke-width="7" fill="none" stroke-linecap="round" />
+        <ellipse class="dog-body" cx="0" cy="0" rx="48" ry="18" fill="#a87b52" />
+        <circle cx="-42" cy="-6" r="16" fill="#a87b52" />
+        <path d="M-50 -18 q-8 4 -6 16 q6 -2 10 -10z" fill="#7c5536" />
+        <path d="M-48 -6 q4 3 8 0" stroke="#3b2a22" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <ellipse cx="-56" cy="-2" rx="4" ry="3" fill="#3b2a22" />
+      </g>
+
+      <!-- the tapri -->
+      <g class="stall">
+        <rect x="712" y="466" width="476" height="160" fill="#4b3028" />
+        <rect x="712" y="466" width="476" height="160" fill="url(#bulbglow)" opacity="0.5" />
+        <path d="M730 540 H1170" stroke="#2f1d17" stroke-width="5" />
+        <g fill="#d9b25c"><rect x="1060" y="506" width="20" height="34" rx="3" /><rect x="1086" y="512" width="20" height="28" rx="3" /><rect x="1112" y="502" width="20" height="38" rx="3" /></g>
+        <g fill="#efe3c8" opacity="0.8"><rect x="1062" y="500" width="16" height="7" rx="2" /><rect x="1088" y="506" width="16" height="7" rx="2" /><rect x="1114" y="496" width="16" height="7" rx="2" /></g>
+
+        <rect x="700" y="430" width="12" height="330" fill="#3b2a22" />
+        <rect x="1188" y="418" width="12" height="342" fill="#3b2a22" />
+
+        <!-- packets on a string -->
+        <path d="M724 482 Q 810 496 900 484" stroke="#2a1b15" stroke-width="1.5" fill="none" />
+        <g class="packets">
+          <rect x="732" y="484" width="18" height="28" rx="2" fill="#e8b64c" /><rect x="756" y="488" width="18" height="28" rx="2" fill="#d4553d" />
+          <rect x="780" y="490" width="18" height="28" rx="2" fill="#4f8f6a" /><rect x="804" y="491" width="18" height="28" rx="2" fill="#e8b64c" />
+          <rect x="828" y="491" width="18" height="28" rx="2" fill="#5b7fc4" /><rect x="852" y="489" width="18" height="28" rx="2" fill="#d4553d" />
+          <rect x="876" y="486" width="18" height="28" rx="2" fill="#e8b64c" />
+        </g>
+
+        <!-- the chaiwala, pouring from a height -->
+        <g class="wala">
+          <path d="M848 630 Q 842 566 868 540 Q 900 524 932 540 Q 958 566 952 630Z" fill="#ece3d1" />
+          <path d="M876 540 Q 864 580 868 628" stroke="#c4442f" stroke-width="16" fill="none" />
+          <path d="M876 548 Q 866 580 870 620" stroke="#f0d9b0" stroke-width="3" stroke-dasharray="5 6" fill="none" />
+          <rect x="892" y="516" width="16" height="16" fill="#8d5a3b" />
+          <circle cx="900" cy="498" r="25" fill="#8d5a3b" />
+          <path d="M875 496 Q 876 470 902 470 Q 926 470 926 494 Q 916 482 900 482 Q 884 482 875 496Z" fill="#1e1512" />
+          <path d="M904 498 q5 3 10 0" stroke="#2b1a12" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path d="M898 510 q8 5 16 0 q-8 -1 -16 0z" fill="#2b1a12" />
+          <path d="M872 548 Q 900 610 960 612" stroke="#8d5a3b" stroke-width="14" fill="none" stroke-linecap="round" />
+          <g class="pour-arm">
+            <path d="M928 546 Q 972 540 982 522" stroke="#8d5a3b" stroke-width="14" fill="none" stroke-linecap="round" />
+            <g transform="translate(992 500)">
+              <path d="M-26 -10 Q -26 -30 0 -30 Q 26 -30 26 -10 L 22 18 H -22Z" fill="url(#steel)" />
+              <path d="M22 4 Q 40 8 44 26" stroke="#9aa0a3" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path d="M-26 -6 Q -40 0 -32 16" stroke="#6e7477" stroke-width="5" fill="none" />
+            </g>
+          </g>
+          <path class="stream" d="M1036 528 Q 1038 566 1033 600" stroke="#b97a45" stroke-width="5" fill="none" stroke-linecap="round" />
+          <g transform="translate(1032 612)">
+            <path d="M-11 -16 H11 L9 14 H-9Z" fill="#e9eef0" opacity="0.5" />
+            <path class="glassfill" d="M-10 -4 H10 L9 14 H-9Z" fill="#b97a45" />
+          </g>
+        </g>
+
+        <!-- counter, stove, patila -->
+        <rect x="690" y="612" width="520" height="16" fill="#5e3520" />
+        <rect x="700" y="628" width="500" height="132" fill="#8a5233" />
+        <g stroke="#74432a" stroke-width="2"><path d="M800 628 V760" /><path d="M900 628 V760" /><path d="M1000 628 V760" /><path d="M1100 628 V760" /></g>
+        <text x="950" y="712" text-anchor="middle" class="counter-name">Ubaal</text>
+        <rect x="752" y="590" width="100" height="22" rx="3" fill="#25201e" />
+        <g class="flame" fill="#5b8cff"><path d="M768 590 q4 -10 8 0z" /><path d="M786 590 q4 -12 8 0z" /><path d="M804 590 q4 -10 8 0z" /><path d="M822 590 q4 -12 8 0z" /></g>
+        <path d="M742 536 H862 L854 588 H750Z" fill="url(#steel)" />
+        <rect x="738" y="530" width="128" height="8" rx="3" fill="#b9bfc1" />
+        <g transform="translate(1130 596)">
+          <path d="M-12 -16 H12 L9 16 H-9Z" fill="#b5532f" /><path d="M8 -16 H32 L29 16 H11Z" fill="#a64a2a" />
+          <path d="M-2 -40 H22 L19 -16 H1Z" fill="#9d4527" /><ellipse cx="10" cy="-40" rx="12" ry="3" fill="#7a321d" />
+        </g>
+        <g class="steam-hero" fill="none" stroke="#fff6e6" stroke-linecap="round">
+          <path d="M780 528 q-12 -26 4 -48 q14 -22 -4 -46" /><path d="M808 526 q-14 -30 4 -56 q16 -22 -2 -48" /><path d="M834 528 q-10 -24 4 -44 q12 -20 -2 -40" />
+        </g>
+
+        <!-- roof and sign -->
+        <path d="M650 486 L660 446 L1240 414 L1252 450Z" fill="#9a6142" />
+        <g stroke="#7d4b31" stroke-width="2.5"><path d="M700 444 L692 480" /><path d="M760 441 L752 477" /><path d="M820 438 L812 474" /><path d="M880 434 L872 470" /><path d="M940 431 L932 467" /><path d="M1000 428 L992 464" /><path d="M1060 425 L1052 461" /><path d="M1120 421 L1112 457" /><path d="M1180 418 L1172 454" /></g>
+        <path d="M650 486 L1252 450 L1252 458 L650 494Z" fill="#6e3f28" />
+        <rect x="822" y="352" width="260" height="64" rx="6" fill="#f3e2c4" stroke="#6b3f25" stroke-width="3" />
+        <text x="952" y="394" text-anchor="middle" class="sign">Ubaal · chai</text>
+        <path d="M850 416 V432 M1054 416 V426" stroke="#3b2a22" stroke-width="4" />
+
+        <!-- the bulb -->
+        <path d="M1150 452 V488" stroke="#1e1512" stroke-width="2" />
+        <circle class="glow" cx="1150" cy="500" r="190" fill="url(#bulbglow)" />
+        <circle cx="1150" cy="500" r="11" fill="#fff1c9" />
+      </g>
+    </svg>
+
+    <div class="hero-words">
+      <p class="kicker">Ubaal · shaam ki chai</p>
+      <h1>Chai ban rahi hai.<br><em>Baitho zara.</em></h1>
+      <p>Neeche aao. Tapri pe sabko chai mil rahi hai, aur ek kulhad aapke liye bhi nikla hai.</p>
+      <span class="hint">Scroll <i></i></span>
     </div>
+  </section>
+
+  <!-- the journey: one tray, everyone at the tapri -->
+  <section id="journey" class="journey" aria-label="A tray of chai on its way to everyone at the stall">
+    <svg class="lights" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q 360 110 720 40 T 1440 30" fill="none" stroke="#1a1626" stroke-width="2" />
+    </svg>
+    <svg class="road" aria-hidden="true"><path id="road" fill="none" /></svg>
+    <div class="flies" aria-hidden="true"></div>
+
+    <article class="stop" data-cups="1">
+      <div class="who" data-person="auto"></div>
+      <div class="words">
+        <p class="step">Pehla kulhad · auto stand</p>
+        <h2>Meter band. Engine thanda.</h2>
+        <p>Do sawaari ke beech ke das minute. Yahi das minute poore din mein sirf apne hote hain.</p>
+      </div>
+    </article>
+
+    <article class="stop flip" data-cups="2">
+      <div class="who" data-person="students"></div>
+      <div class="words">
+        <p class="step">Do kulhad · peeche wali bench</p>
+        <h2>Exam kal hai. Chai abhi.</h2>
+        <p>Notes khule hain, koi padh nahi raha. Kuch baatein sirf chai pe hi samajh aati hain.</p>
+      </div>
+    </article>
+
+    <article class="stop" data-cups="1">
+      <div class="who" data-person="uncle"></div>
+      <div class="words">
+        <p class="step">Chautha kulhad · kone wala stool</p>
+        <h2>Akhbaar subah ka, padhai shaam ki.</h2>
+        <p>Sharma ji roz yahin baithte hain. Chai ke bina khabar adhoori lagti hai, aur khabar ke bina chai.</p>
+      </div>
+    </article>
+
+    <article class="stop flip rain" data-cups="1">
+      <div class="who" data-person="rider"></div>
+      <div class="words">
+        <p class="step">Paanchwa kulhad · chhajje ke neeche</p>
+        <h2>Baarish rukne tak.</h2>
+        <p>Order agle mod pe hai. Bas ye kulhad khatam ho jaaye, phir nikalte hain.</p>
+      </div>
+    </article>
+
+    <article class="stop" data-cups="1">
+      <div class="who" data-person="office"></div>
+      <div class="words">
+        <p class="step">Chhatha kulhad · ghar ke raaste mein</p>
+        <h2>Ghar jaane se pehle, ek saans.</h2>
+        <p>Inbox kal bhi wahi rahega. Abhi bas aasmaan ka rang badal raha hai.</p>
+      </div>
+    </article>
+
+    <article class="stop flip last" data-cups="1">
+      <div class="who" data-person="you"></div>
+      <div class="words">
+        <p class="step">Saatwa kulhad · khaali stool</p>
+        <h2>Aur ye wala, <em>aapka.</em></h2>
+        <p>Tapri tak aana zaroori nahi. Patti ghar pe aa jaati hai, ubaal aapka.</p>
+        <a class="pill" href="#order">Ghar pe banao ↓</a>
+      </div>
+    </article>
+
+    <div id="tray" class="tray" aria-hidden="true"></div>
   </section>
 
   <section id="tea" class="paper tea">
@@ -80,8 +256,6 @@
       <path d="M0 150 C 160 70, 300 70, 470 140 S 790 210, 960 120 S 1140 70, 1200 90" />
       <path d="M0 190 C 180 130, 360 140, 520 185 S 820 235, 1000 170 S 1150 140, 1200 150" />
       <path class="bushes" d="M0 230 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0 q 20 -14 40 0" />
-      <g class="tree"><path d="M930 120 v -46 M930 92 c -16 -6 -26 -20 -22 -34 c 10 6 18 16 22 34 c 4 -18 12 -28 22 -34 c 4 14 -6 28 -22 34" /></g>
-      <g class="tree"><path d="M180 112 v -36 M180 88 c -12 -5 -20 -16 -17 -27 c 8 5 14 13 17 27 c 3 -14 9 -22 17 -27 c 3 11 -5 22 -17 27" /></g>
     </svg>
     <div class="wrap two">
       <div>
@@ -105,7 +279,7 @@
           <span class="pouch-top"></span>
           <span class="pouch-brand">Ubaal<i>.</i></span>
           <span class="pouch-line">Assam CTC · second flush</span>
-          <svg viewBox="0 0 120 80" class="pouch-art"><circle cx="60" cy="44" r="28" /><circle cx="60" cy="44" r="18" /><path d="M50 14 c -6 -8 6 -10 0 -18 M62 14 c -6 -8 6 -10 0 -18 M74 14 c -6 -8 6 -10 0 -18" /></svg>
+          <svg viewBox="0 0 120 80" class="pouch-art"><path d="M42 30 H78 L72 74 H48Z" /><ellipse cx="60" cy="30" rx="18" ry="5" /><path d="M52 20 c -6 -8 6 -10 0 -18 M62 20 c -6 -8 6 -10 0 -18 M72 20 c -6 -8 6 -10 0 -18" /></svg>
           <span class="pouch-weight">250 g</span>
         </div>
       </div>
@@ -119,7 +293,7 @@
           <button type="button" data-q="1" aria-label="One more">+</button>
         </div>
         <button class="buy" type="button" id="buy">Add to cart</button>
-        <p class="honest">If you drink one cup a week, don't buy this. CTC goes flat in about three months once the pack is open, and a small box from the shop downstairs will taste better.</p>
+        <p class="honest">If there is a tapri at the end of your road, don't buy this. Nothing you make at home will beat the chai that comes with the bench, the bulb and the people on it.</p>
       </div>
     </div>
   </section>
@@ -130,9 +304,9 @@
       <h2>A concept site, not a shop</h2>
       <p>Ubaal is a made-up brand. <a href="https://scaleqode.com/?ref=ubaal" target="_blank" rel="noopener">Scaleqode</a> built this page to show what a product site can do when the page itself tells the story.</p>
       <ul class="how">
-        <li><b>No video.</b> The pot, the flame, the leaves and the steam are drawn live on a canvas as you scroll, sixty times a second.</li>
-        <li><b>No framework, no animation library.</b> Plain HTML, CSS and JavaScript: about 42 KB for the whole page before fonts, 13 KB once compressed.</li>
-        <li><b>Works on a phone.</b> It runs on the phone's own graphics, and with reduced motion switched on, the steam and the flame hold still.</li>
+        <li><b>No video, no photos.</b> The tapri, the people and the tray are drawn in code. The tray follows a road worked out from where each person is sitting, so it still lands in the right hands on any screen.</li>
+        <li><b>No framework, no animation library.</b> Plain HTML, CSS and JavaScript: about 50 KB for the whole page before fonts, 16 KB once compressed.</li>
+        <li><b>Gentle on purpose.</b> Everything moves slowly, and with reduced motion switched on the steam, the birds and the fireflies hold still.</li>
       </ul>
       <a class="cta" href="https://scaleqode.com/contact?ref=ubaal" target="_blank" rel="noopener">Want one for your product? Talk to Scaleqode</a>
     </div>
